@@ -1,5 +1,7 @@
 require('dotenv').config()
 
+//console.log('JWT_SECRET loaded:', Boolean(process.env.JWT_SECRET));
+
 const dns = require('dns')
 dns.setServers(['8.8.8.8', '8.8.4.4'])
 
@@ -7,9 +9,12 @@ dns.setServers(['8.8.8.8', '8.8.4.4'])
 const express = require('express')
 const mongoose = require('mongoose')
 
+const authRouter = require('./routers/authRouter.js')
+
 const app = express()
 app.use(express.json())
 
+app.use('/api', authRouter)
 
 mongoose.connect(process.env.mongo_uri).then(() =>  {
     console.log("Database connected")
@@ -27,5 +32,4 @@ app.get('/', (req, res ) => {
 }) 
  
 /* 
-PORT = 8000
-mongo_uri=mongodb+srv://<AUTH-DATABSE>:<VICTORIA49.>@cluster0.voftg.mongodb.net/ */
+ */
