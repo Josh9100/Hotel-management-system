@@ -10,11 +10,13 @@ const express = require('express')
 const mongoose = require('mongoose')
 
 const authRouter = require('./routers/authRouter.js')
+const roomRouter = require('./routers/roomRouter.js')
 
 const app = express()
 app.use(express.json())
 
 app.use('/api', authRouter)
+app.use('/api', roomRouter)
 
 mongoose.connect(process.env.mongo_uri).then(() =>  {
     console.log("Database connected")
@@ -22,8 +24,8 @@ mongoose.connect(process.env.mongo_uri).then(() =>  {
     console.log(error)
 })
 
-app.get('/', (req, res ) => {
-    res.json({messag: 'Hello mutuals'})
+app.get('/Joshua', (req, res ) => {
+    res.json({messag: 'Hello Joshua let work'})
 }) 
 
 
